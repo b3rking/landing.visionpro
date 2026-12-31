@@ -34,4 +34,13 @@ export const trainers: Trainer[] = [
     portrait: null,
     status: "placeholder",
   },
+  {
+    slug: "trainer-three",
+    name: "Trainer three",
+    role: "Coach",
+    specialties: ["Mobility", "Conditioning"],
+    bio: "Placeholder bio: replace with approved wording.",
+    portrait: null,
+    status: "placeholder",
+  },
 ];

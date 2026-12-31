@@ -16,52 +16,16 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="site-footer__top container">
-    <div class="site-footer__brand">
+  <div class="container site-footer__inner">
+    <div class="site-footer__mast">
       <Logo />
-      <p class="site-footer__name">Vision Pro</p>
+      <p class="site-footer__wordmark">Vision Pro</p>
     </div>
 
-    <nav class="site-footer__nav" aria-label="Footer">
-      <ul class="site-footer__list">
-        {primaryNav.map((item) => (
-          <li>
-            <a class="site-footer__link" href={item.href}>
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    {(address || hours || email || phone) && (
-      <div class="site-footer__facts">
-        {address && <p>{address}</p>}
-        {hours && <p>{hours}</p>}
-        {email && (
-          <p>
-            <a class="site-footer__link" href={`mailto:${email}`}>
-              {email}
-            </a>
-          </p>
-        )}
-        {phone && (
-          <p>
-            <a
-              class="site-footer__link"
-              href={`tel:${phone.replace(/[^+\d]/g, "")}`}
-            >
-              {phone}
-            </a>
-          </p>
-        )}
-      </div>
-    )}
-
-    {social.length > 0 && (
-      <nav class="site-footer__nav" aria-label="Social">
+    <div class="site-footer__bottom">
+      <nav aria-label="Footer">
         <ul class="site-footer__list">
-          {social.map((item) => (
+          {primaryNav.map((item) => (
             <li>
               <a class="site-footer__link" href={item.href}>
                 {item.label}
@@ -70,86 +34,126 @@ const year = new Date().getFullYear();
           ))}
         </ul>
       </nav>
-    )}
-  </div>
 
-  <div class="site-footer__bottom container">
-    <p class="site-footer__copyright">© {year} Vision Pro</p>
-    {legal.length > 0 && (
-      <ul class="site-footer__list site-footer__list--inline">
-        {legal.map((item) => (
-          <li>
-            <a class="site-footer__link" href={item.href}>
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    )}
+      {(address || hours || email || phone) && (
+        <div class="site-footer__facts">
+          {address && <p>{address}</p>}
+          {hours && <p>{hours}</p>}
+          {email && (
+            <p>
+              <a class="site-footer__link" href={`mailto:${email}`}>
+                {email}
+              </a>
+            </p>
+          )}
+          {phone && (
+            <p>
+              <a
+                class="site-footer__link"
+                href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+              >
+                {phone}
+              </a>
+            </p>
+          )}
+        </div>
+      )}
+
+      {social.length > 0 && (
+        <nav aria-label="Social">
+          <ul class="site-footer__list">
+            {social.map((item) => (
+              <li>
+                <a class="site-footer__link" href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
+      <p class="site-footer__copyright">© {year} Vision Pro</p>
+
+      {legal.length > 0 && (
+        <ul class="site-footer__list site-footer__list--legal">
+          {legal.map((item) => (
+            <li>
+              <a class="site-footer__link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: auto;
     border-top: var(--rule-bar) solid var(--color-rule-2);
   }
 
-  .site-footer__top {
-    display: grid;
-    gap: 2rem;
-    padding-block: 2.5rem;
+  .site-footer__inner {
+    padding-block: var(--space-2xl) var(--space-lg);
   }
 
-  .site-footer__brand {
+  .site-footer__mast {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
+    align-items: flex-end;
+    gap: var(--space-md);
+    padding-bottom: var(--space-xl);
   }
 
-  .site-footer__brand :global(.logo) {
-    width: 1.75rem;
+  .site-footer__mast :global(.logo) {
+    width: clamp(2.5rem, 6vw, 4rem);
   }
 
-  .site-footer__name {
+  .site-footer__wordmark {
     margin: 0;
     font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 800;
+    font-size: clamp(3rem, 11vw, 10rem);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
     text-transform: uppercase;
-    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: var(--rule-hair) solid var(--color-rule);
   }
 
   .site-footer__list {
-    display: grid;
-    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
     padding: 0;
     margin: 0;
     list-style: none;
   }
 
-  .site-footer__list--inline {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+  .site-footer__list--legal {
+    justify-content: flex-end;
   }
 
   .site-footer__link {
-    color: var(--color-ink-2);
+    color: var(--color-muted);
     font-size: var(--text-sm);
     text-decoration: none;
-    text-underline-offset: 0.25em;
   }
 
   .site-footer__link:hover {
     color: var(--color-ink);
     text-decoration: underline;
-  }
-
-  .site-footer__link:focus-visible {
-    outline: var(--rule-bar) solid var(--color-focus);
-    outline-offset: 2px;
-    border-radius: var(--radius-card);
+    text-decoration-color: var(--color-accent-deep);
   }
 
   .site-footer__facts {
@@ -158,30 +162,24 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__facts p {
-    margin: 0 0 0.5rem;
-  }
-
-  .site-footer__bottom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 1rem;
-    border-top: var(--rule-hair) solid var(--color-rule);
+    margin: 0 0 var(--space-xs);
   }
 
   .site-footer__copyright {
     margin: 0;
     color: var(--color-muted);
-    font-family: var(--font-mono);
     font-size: var(--text-xs);
   }
 
-  @media (min-width: 48rem) {
-    .site-footer__top {
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 3rem;
+  /* On a phone the footer links stack and grow into real targets. */
+  @media (max-width: 40rem) {
+    .site-footer__list {
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .site-footer__link {
+      font-size: var(--text-md);
     }
   }
 </style>

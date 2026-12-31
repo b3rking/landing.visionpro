@@ -1,0 +1,78 @@
+---
+import { trainers } from "../data/trainers";
+---
+
+<section
+  id="trainers"
+  class="section section--tight"
+  aria-labelledby="trainers-title"
+>
+  <div class="container trainers">
+    <header class="section__head trainers__head">
+      <h2 id="trainers-title">Trainers</h2>
+    </header>
+
+    <ul class="roster">
+      {trainers.map((trainer) => (
+        <li class="roster__row">
+          <h3 class="roster__name">{trainer.name}</h3>
+          <p class="roster__role">{trainer.role}</p>
+          <p class="roster__specialties">{trainer.specialties.join(", ")}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .trainers {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .roster {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-top: var(--rule-bar) solid var(--color-rule-2);
+  }
+
+  .roster__row {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-block: var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .roster__name {
+    font-size: var(--text-xl);
+  }
+
+  .roster__role,
+  .roster__specialties {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .trainers {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--gap-columns);
+      align-items: start;
+    }
+
+    .trainers__head {
+      margin-bottom: 0;
+    }
+
+    .roster__row {
+      grid-template-columns:
+        minmax(0, 4fr) minmax(0, 3fr)
+        minmax(0, 5fr);
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-block: var(--space-xl);
+    }
+  }
+</style>

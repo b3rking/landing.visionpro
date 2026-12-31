@@ -7,6 +7,16 @@ import type { ContentStatus } from "./site";
  */
 export type Weekday = "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat" | "Sun";
 
+export const weekdays: Weekday[] = [
+  "Mon",
+  "Tue",
+  "Wed",
+  "Thu",
+  "Fri",
+  "Sat",
+  "Sun",
+];
+
 export interface ScheduleEntry {
   id: string;
   day: Weekday;
@@ -20,6 +30,15 @@ export interface ScheduleEntry {
 
 export const schedule: ScheduleEntry[] = [
   {
+    id: "mon-0700-conditioning",
+    day: "Mon",
+    time: "07:00",
+    className: "Conditioning",
+    level: "All levels",
+    trainer: "Trainer two",
+    status: "placeholder",
+  },
+  {
     id: "mon-1800-strength",
     day: "Mon",
     time: "18:00",
@@ -29,21 +48,75 @@ export const schedule: ScheduleEntry[] = [
     status: "placeholder",
   },
   {
-    id: "wed-1900-conditioning",
-    day: "Wed",
+    id: "tue-1900-mobility",
+    day: "Tue",
     time: "19:00",
+    className: "Mobility",
+    level: "Beginner",
+    trainer: "Trainer one",
+    status: "placeholder",
+  },
+  {
+    id: "wed-1800-strength",
+    day: "Wed",
+    time: "18:00",
+    className: "Strength",
+    level: "All levels",
+    trainer: "Trainer one",
+    status: "placeholder",
+  },
+  {
+    id: "wed-1930-conditioning",
+    day: "Wed",
+    time: "19:30",
     className: "Conditioning",
     level: "All levels",
     trainer: "Trainer two",
     status: "placeholder",
   },
   {
-    id: "sat-0900-mobility",
-    day: "Sat",
-    time: "09:00",
+    id: "thu-0700-strength",
+    day: "Thu",
+    time: "07:00",
+    className: "Strength",
+    level: "All levels",
+    trainer: "Trainer two",
+    status: "placeholder",
+  },
+  {
+    id: "fri-1800-mobility",
+    day: "Fri",
+    time: "18:00",
     className: "Mobility",
     level: "Beginner",
     trainer: "Trainer one",
+    status: "placeholder",
+  },
+  {
+    id: "sat-0900-conditioning",
+    day: "Sat",
+    time: "09:00",
+    className: "Conditioning",
+    level: "All levels",
+    trainer: "Trainer two",
+    status: "placeholder",
+  },
+  {
+    id: "sat-1000-strength",
+    day: "Sat",
+    time: "10:00",
+    className: "Strength",
+    level: "All levels",
+    trainer: "Trainer one",
+    status: "placeholder",
+  },
+  {
+    id: "sun-1000-mobility",
+    day: "Sun",
+    time: "10:00",
+    className: "Mobility",
+    level: "Beginner",
+    trainer: "Trainer two",
     status: "placeholder",
   },
 ];

@@ -2,6 +2,9 @@
  * Design tokens for Vision Pro.
  * One accent (orange, from the logo) plus neutral derivatives.
  * Light is the default; dark re-derives the same tokens.
+ * Media queries cannot read custom properties: the breakpoints stay literal
+ * and shared - 60rem (type/labels step down), 48rem (the primary nav),
+ * 40rem (single column).
  */
 :root {
   color-scheme: light dark;
@@ -20,37 +23,112 @@
   --color-accent-deep: oklch(52% 0.14 48);
   --color-focus: var(--color-accent-deep);
 
-  /* Type - the families themselves are self-hosted by the Fonts API
-     (see astro.config.mjs); these tokens alias its generated variables. */
+  /* The hero is a fixed poster canvas: it keeps its dark plate in both modes,
+     so these two never flip with the theme. */
+  --color-poster-ink: oklch(13% 0.012 52);
+  --color-poster-paper: oklch(97% 0.006 52);
+
+  /* Type - the families are self-hosted by the Fonts API (astro.config.mjs);
+     these tokens alias its generated variables. */
   --font-display: var(--font-saira-condensed, "Saira Condensed", sans-serif);
   --font-body: var(--font-albert-sans, "Albert Sans", sans-serif);
   --font-mono: var(--font-jetbrains-mono, "JetBrains Mono", monospace);
   --weight-body: 400;
+  --display-weight: 800;
+  --tracking-display: -0.015em;
 
-  --text-xs: 0.75rem;
+  --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-  --text-display-s: 3rem;
-  --text-display: 4.5rem;
-  --text-display-l: 6rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-poster: clamp(4rem, 10vw, 9rem);
 
-  /* Rules, radii, motion */
+  /* Space */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  /* Rules, radii */
   --rule-hair: 1px;
   --rule-bar: 2px;
   --radius-card: 4px;
-  --duration-fast: 120ms;
-  --duration-base: 200ms;
-  --duration-slow: 400ms;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Layout */
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --header-height: 4.5rem;
+
+  /* Depth */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Older component names, kept on the same scale. */
+  --duration-fast: var(--dur-micro);
+  --duration-base: var(--dur-short);
+  --duration-slow: var(--dur-long);
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+    --section-gap-l: 120px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 96px;
+    --gap-columns: 16px;
+  }
 }
 
 [data-mode="light"] {
   color-scheme: light;
 }
 
+/*
+ * Dark: the same system re-derived - paper near-black, elevation lighter,
+ * ink near-white, rules lifted, the accent hue fixed at 52 with less chroma
+ * and more lightness. accent-ink stays the near-black ink: it sits on the
+ * orange fill, which does not turn light.
+ */
 [data-mode="dark"] {
   color-scheme: dark;
   --color-paper: oklch(15% 0.008 52);

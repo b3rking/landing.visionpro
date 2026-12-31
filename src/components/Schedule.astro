@@ -1,0 +1,148 @@
+---
+import { schedule, weekdays, type Weekday } from "../data/schedule";
+import { gymNow, nextClass, toMinutes } from "../lib/schedule";
+
+const dayNames: Record<Weekday, string> = {
+  Mon: "Monday",
+  Tue: "Tuesday",
+  Wed: "Wednesday",
+  Thu: "Thursday",
+  Fri: "Friday",
+  Sat: "Saturday",
+  Sun: "Sunday",
+};
+
+const now = gymNow();
+const next = nextClass(schedule, now);
+const today = weekdays[now.todayIndex];
+
+const groups = weekdays
+  .map((day) => ({
+    day,
+    name: dayNames[day],
+    entries: schedule
+      .filter((entry) => entry.day === day)
+      .sort((a, b) => toMinutes(a.time) - toMinutes(b.time)),
+  }))
+  .filter((group) => group.entries.length > 0);
+---
+
+<section
+  id="schedule"
+  class="section section--well"
+  aria-labelledby="schedule-title"
+>
+  <div class="container">
+    <header class="section__head">
+      <h2 id="schedule-title">This week</h2>
+    </header>
+
+    <div class="sheet">
+      {groups.map((group) => (
+        <div class:list={["sheet__day", { "is-today": group.day === today }]}>
+          <h3 class="sheet__day-name" id={`day-${group.day}`}>
+            {group.name}
+          </h3>
+          <ul class="sheet__list" aria-labelledby={`day-${group.day}`}>
+            {group.entries.map((entry) => (
+              <li
+                class:list={[
+                  "sheet__row",
+                  { "is-next": entry.id === next?.id },
+                ]}
+              >
+                <time class="sheet__time num">{entry.time}</time>
+                <span class="sheet__class">{entry.className}</span>
+                <span class="sheet__level">{entry.level}</span>
+                <span class="sheet__trainer">{entry.trainer}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sheet {
+    border-block: var(--rule-bar) solid var(--color-rule-2);
+  }
+
+  .sheet__day {
+    display: grid;
+    gap: var(--space-xs);
+    padding-block: var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .sheet__day:last-child {
+    border-bottom: 0;
+  }
+
+  /* Today sits one paper step up from the well. */
+  .sheet__day.is-today {
+    background: var(--color-paper);
+  }
+
+  .sheet__day-name {
+    font-size: var(--text-lg);
+  }
+
+  .sheet__list {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .sheet__row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--space-sm) var(--space-md);
+    align-items: baseline;
+    padding-block: var(--space-sm);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .sheet__time {
+    padding: var(--space-2xs) var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    font-weight: 500;
+  }
+
+  .sheet__class {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .sheet__level,
+  .sheet__trainer {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  .sheet__row.is-next .sheet__time {
+    color: var(--color-accent-ink);
+    background: var(--color-accent);
+    border-radius: var(--radius-card);
+  }
+
+  @media (min-width: 48rem) {
+    .sheet__row {
+      grid-template-columns:
+        6rem minmax(0, 5fr) minmax(0, 3fr)
+        minmax(0, 3fr);
+      gap: var(--gap-columns);
+    }
+
+    .sheet__class {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import { membershipPlans } from "../data/membership";
+---
+
+<section
+  id="membership"
+  class="section section--ink"
+  aria-labelledby="membership-title"
+>
+  <div class="container">
+    <header class="section__head">
+      <h2 id="membership-title">Membership</h2>
+      <p class="plans__head-line">
+        <span class="fill plans__fill" data-fill="prices">
+          Prices to be announced
+        </span>
+      </p>
+    </header>
+
+    <ol id="join" class="plans">
+      {membershipPlans.map((plan) => (
+        <li class="plans__row">
+          <h3 class="plans__name">{plan.name}</h3>
+          <p class="plans__cadence">per {plan.cadence}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="plans__note">Online joining is not connected yet.</p>
+  </div>
+</section>
+
+<style>
+  .plans {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-top: var(--rule-bar) solid var(--color-rule);
+  }
+
+  .plans__row {
+    display: grid;
+    gap: var(--space-2xs);
+    align-items: baseline;
+    padding-block: var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .plans__name {
+    color: var(--color-paper);
+    font-size: var(--text-2xl);
+  }
+
+  .plans__head-line {
+    color: var(--color-paper);
+  }
+
+  .plans__cadence {
+    color: var(--color-paper);
+    font-size: var(--text-sm);
+  }
+
+  /* On the ink band the blank takes the paper, not the muted grey. */
+  .plans__fill {
+    color: var(--color-paper);
+    border-color: color-mix(in oklab, var(--color-paper) 45%, transparent);
+  }
+
+  .plans__note {
+    margin-top: var(--space-lg);
+    color: var(--color-paper);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .plans__row {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: var(--gap-columns);
+      padding-block: var(--space-xl);
+    }
+
+    .plans__cadence {
+      justify-self: end;
+    }
+  }
+</style>

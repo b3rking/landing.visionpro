@@ -19,3 +19,9 @@ export const hero: HeroCopy = {
   secondary: { label: "See classes", href: "/#classes" },
   status: "placeholder",
 };
+
+export const homeMeta = {
+  description:
+    "Vision Pro is a gym for strength, conditioning and mobility classes.",
+  status: "placeholder" as ContentStatus,
+};

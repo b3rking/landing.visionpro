@@ -1,8 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
+import Classes from "../components/Classes.astro";
+import Schedule from "../components/Schedule.astro";
+import Trainers from "../components/Trainers.astro";
+import Membership from "../components/Membership.astro";
+import { homeMeta } from "../data/home";
 ---
 
-<BaseLayout>
+<BaseLayout description={homeMeta.description}>
   <Hero />
+  <Classes />
+  <Schedule />
+  <Trainers />
+  <Membership />
 </BaseLayout>

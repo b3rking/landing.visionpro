@@ -1,0 +1,132 @@
+---
+import { classes } from "../data/classes";
+import { schedule } from "../data/schedule";
+import { nextClass } from "../lib/schedule";
+
+const next = nextClass(schedule);
+---
+
+<section
+  id="classes"
+  class="section section--tight"
+  aria-labelledby="classes-title"
+>
+  <div class="container">
+    <header class="classes__head">
+      <h2 id="classes-title">Classes</h2>
+    </header>
+
+    <ol class="figures">
+      {classes.map((item) => (
+        <li
+          class:list={[
+            "figures__item",
+            { "figures__item--accent": item.name === next?.className },
+          ]}
+        >
+          <p class="figures__value">
+            <span class="figures__number num">{item.durationMinutes}</span>
+            <span class="figures__unit">min</span>
+          </p>
+          <h3 class="figures__name">{item.name}</h3>
+          <p class="figures__level">{item.level}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .classes__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+  }
+
+  .classes__head h2 {
+    flex: none;
+  }
+
+  /* The head rides its bar rule, unlike the schedule's standing head. */
+  .classes__head::after {
+    content: "";
+    flex: 1;
+    border-top: var(--rule-bar) solid var(--color-rule-2);
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-top: var(--rule-bar) solid var(--color-rule-2);
+  }
+
+  .figures__item {
+    display: grid;
+    gap: var(--space-xs);
+    padding-block: var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .figures__value {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+  }
+
+  .figures__number {
+    font-family: var(--font-display);
+    font-size: var(--text-display-s);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+  }
+
+  .figures__unit {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  .figures__name {
+    font-size: var(--text-xl);
+  }
+
+  .figures__level {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* The next class's cell is the one live figure. */
+  .figures__item--accent {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .figures__item--accent .figures__unit,
+  .figures__item--accent .figures__level {
+    color: var(--color-accent-ink);
+  }
+
+  @media (min-width: 48rem) {
+    .figures {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .figures__item {
+      padding: var(--space-xl) var(--space-lg);
+      border-bottom: 0;
+      border-inline-start: var(--rule-hair) solid var(--color-rule);
+    }
+
+    .figures__item:first-child {
+      padding-inline-start: 0;
+    }
+
+    .figures__item:last-child {
+      padding-inline-end: 0;
+    }
+  }
+</style>

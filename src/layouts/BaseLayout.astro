@@ -54,7 +54,9 @@ const canonical = Astro.site
     {canonical && <link rel="canonical" href={canonical} />}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <Header />
     <main id="main" tabindex="-1">
       <slot />
@@ -64,12 +66,17 @@ const canonical = Astro.site
 </html>
 
 <style>
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   .skip-link {
     position: fixed;
     top: 0.75rem;
     left: 0.75rem;
-    z-index: 100;
-    padding: 0.625rem 1rem;
+    z-index: var(--z-toast);
+    padding: var(--space-xs) var(--space-md);
     color: var(--color-accent-ink);
     background: var(--color-accent);
     border-radius: var(--radius-card);
@@ -78,7 +85,7 @@ const canonical = Astro.site
     text-decoration: none;
     /* Hidden by transform only, so it stays in the accessibility tree. */
     transform: translateY(calc(-100% - 1rem));
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform var(--dur-micro) var(--ease-out);
   }
 
   .skip-link:focus-visible {

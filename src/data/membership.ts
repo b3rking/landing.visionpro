@@ -9,7 +9,7 @@ export interface MembershipPlan {
   name: string;
   /** Formatted price, or null while unapproved. */
   price: string | null;
-  cadence: "month" | "year";
+  cadence: "month" | "year" | "visit";
   inclusions: string[];
   status: ContentStatus;
 }
@@ -28,6 +28,14 @@ export const membershipPlans: MembershipPlan[] = [
     name: "Annual",
     price: null,
     cadence: "year",
+    inclusions: ["Placeholder inclusion"],
+    status: "placeholder",
+  },
+  {
+    slug: "day-pass",
+    name: "Day pass",
+    price: null,
+    cadence: "visit",
     inclusions: ["Placeholder inclusion"],
     status: "placeholder",
   },

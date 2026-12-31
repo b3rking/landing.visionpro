@@ -18,9 +18,10 @@ const isActive = (href: string) => {
 ---
 
 <header class="site-header">
-  <div class="site-header__bar container">
+  <div class="container site-header__bar">
     <a class="site-header__brand" href="/" aria-label="Vision Pro - home">
       <Logo />
+      <span class="site-header__wordmark">Vision Pro</span>
     </a>
 
     <nav class="site-header__nav" aria-label="Primary">
@@ -55,22 +56,24 @@ const isActive = (href: string) => {
   </div>
 
   <div class="site-header__panel" id="site-menu" data-menu-panel hidden>
-    <nav aria-label="Primary, mobile">
-      <ul class="site-header__panel-list">
-        {primaryNav.map((item) => (
-          <li>
-            <a
-              class="site-header__panel-link"
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    <Button href={joinHref}>Join</Button>
+    <div class="container">
+      <nav aria-label="Primary, mobile">
+        <ul class="site-header__panel-list">
+          {primaryNav.map((item) => (
+            <li>
+              <a
+                class="site-header__panel-link"
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <Button href={joinHref}>Join</Button>
+    </div>
   </div>
 </header>
 
@@ -109,24 +112,37 @@ const isActive = (href: string) => {
 
 <style>
   .site-header {
-    border-bottom: var(--rule-hair) solid var(--color-rule);
+    background: var(--color-paper);
   }
 
   .site-header__bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.75rem;
+    gap: var(--space-lg);
+    min-height: var(--header-height);
+    padding-block: var(--space-sm);
   }
 
   .site-header__brand {
     display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
     color: var(--color-ink);
+    text-decoration: none;
   }
 
   .site-header__brand :global(.logo) {
-    width: 2.25rem;
+    width: 2rem;
+  }
+
+  .site-header__wordmark {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+    text-transform: uppercase;
   }
 
   .site-header__nav {
@@ -135,16 +151,15 @@ const isActive = (href: string) => {
 
   .site-header__list {
     display: flex;
-    gap: 1.5rem;
+    gap: var(--space-lg);
     padding: 0;
     margin: 0;
     list-style: none;
   }
 
   .site-header__link {
-    color: var(--color-ink-2);
+    color: var(--color-muted);
     font-size: var(--text-sm);
-    font-weight: 500;
     text-decoration: none;
     text-underline-offset: 0.25em;
   }
@@ -152,6 +167,7 @@ const isActive = (href: string) => {
   .site-header__link:hover {
     color: var(--color-ink);
     text-decoration: underline;
+    text-decoration-color: var(--color-accent-deep);
   }
 
   .site-header__link[aria-current="page"] {
@@ -159,19 +175,12 @@ const isActive = (href: string) => {
     text-decoration: underline;
     text-decoration-color: var(--color-focus);
     text-decoration-thickness: var(--rule-bar);
-    text-underline-offset: 0.4em;
-  }
-
-  .site-header__link:focus-visible {
-    outline: var(--rule-bar) solid var(--color-focus);
-    outline-offset: 4px;
-    border-radius: var(--radius-card);
   }
 
   .site-header__actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-sm);
   }
 
   .site-header__actions :global(.button) {
@@ -179,12 +188,12 @@ const isActive = (href: string) => {
   }
 
   .site-header__menu-button {
-    min-height: 2.5rem;
-    padding: 0 0.75rem;
+    min-height: 2.75rem;
+    padding: 0 var(--space-md);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: var(--text-sm);
-    font-weight: 500;
+    white-space: nowrap;
     background: transparent;
     border: var(--rule-hair) solid var(--color-rule);
     border-radius: var(--radius-card);
@@ -195,15 +204,7 @@ const isActive = (href: string) => {
     border-color: var(--color-rule-2);
   }
 
-  .site-header__menu-button:focus-visible {
-    outline: var(--rule-bar) solid var(--color-focus);
-    outline-offset: 2px;
-  }
-
   .site-header__panel {
-    display: grid;
-    gap: 1rem;
-    padding: 0.5rem 1.25rem 1.25rem;
     border-top: var(--rule-hair) solid var(--color-rule);
   }
 
@@ -211,9 +212,14 @@ const isActive = (href: string) => {
     display: none;
   }
 
+  .site-header__panel :global(.container) {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-md) var(--space-lg);
+  }
+
   .site-header__panel-list {
     display: grid;
-    gap: 0.25rem;
     padding: 0;
     margin: 0;
     list-style: none;
@@ -221,10 +227,12 @@ const isActive = (href: string) => {
 
   .site-header__panel-link {
     display: block;
-    padding: 0.625rem 0;
+    padding-block: var(--space-sm);
     color: var(--color-ink);
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
+    line-height: 1.2;
     text-decoration: none;
+    border-top: var(--rule-hair) solid var(--color-rule);
   }
 
   .site-header__panel-link:hover {
@@ -236,13 +244,6 @@ const isActive = (href: string) => {
     text-decoration: underline;
     text-decoration-color: var(--color-focus);
     text-decoration-thickness: var(--rule-bar);
-    text-underline-offset: 0.25em;
-  }
-
-  .site-header__panel-link:focus-visible {
-    outline: var(--rule-bar) solid var(--color-focus);
-    outline-offset: 2px;
-    border-radius: var(--radius-card);
   }
 
   @media (min-width: 48rem) {
