@@ -39,7 +39,10 @@ const groups = weekdays
 
     <div class="sheet">
       {groups.map((group) => (
-        <div class:list={["sheet__day", { "is-today": group.day === today }]}>
+        <div
+          class:list={["sheet__day", { "is-today": group.day === today }]}
+          data-day={group.day}
+        >
           <h3 class="sheet__day-name" id={`day-${group.day}`}>
             {group.name}
           </h3>
@@ -50,6 +53,7 @@ const groups = weekdays
                   "sheet__row",
                   { "is-next": entry.id === next?.id },
                 ]}
+                data-entry-id={entry.id}
               >
                 <time class="sheet__time num">{entry.time}</time>
                 <span class="sheet__class">{entry.className}</span>

@@ -13,8 +13,10 @@ const next = nextClass(schedule);
       <div class="hero__strip">
         <p class="hero__next">
           <span class="hero__next-label">Next class</span>
-          <span class="hero__next-name">{next.className}</span>
-          <span class="hero__next-time num">
+          <span class="hero__next-name" data-next-name>
+            {next.className}
+          </span>
+          <span class="hero__next-time num" data-next-time>
             {next.day} {next.time}
           </span>
         </p>
