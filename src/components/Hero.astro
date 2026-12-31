@@ -1,0 +1,91 @@
+---
+import Button from "./Button.astro";
+import { hero } from "../data/home";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <h1 id="hero-title" class="hero__title">
+        {hero.headline}
+      </h1>
+      <p class="hero__lede">{hero.sentence}</p>
+      <div class="hero__actions">
+        <Button href={hero.primary.href}>{hero.primary.label}</Button>
+        <Button href={hero.secondary.href} variant="secondary">
+          {hero.secondary.label}
+        </Button>
+      </div>
+    </div>
+
+    <div class="hero__media" data-photo-slot="hero" aria-hidden="true">
+      <span class="hero__media-label">Training photo</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: 2rem;
+    padding-block: 3rem 4rem;
+  }
+
+  .hero__title {
+    max-width: 14ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+  }
+
+  .hero__lede {
+    max-width: 34ch;
+    margin: 1.25rem 0 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-lg);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  /* Photo slot until licensed training photography is supplied. */
+  .hero__media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+  }
+
+  .hero__media-label {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 48rem) {
+    .hero__inner {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+      padding-block: 4rem 5rem;
+    }
+
+    .hero__title {
+      font-size: var(--text-display-l);
+    }
+  }
+</style>
