@@ -1,15 +1,20 @@
 ---
+import Button from "./Button.astro";
 import { membershipPlans } from "../data/membership";
+import { site } from "../data/site";
+
+// Online joining is not wired up yet (site.booking is null), so every plan
+// points at the phone and the lines below the list carry the front-desk
+// action. The number is placeholder data until CLIENT-QUESTIONS.md §2.2/§7.6
+// are answered.
+const telHref = `tel:${site.contact.phone.replace(/[^+\d]/g, "")}`;
 ---
 
-<section
-  id="membership"
-  class="section section--ink"
-  aria-labelledby="membership-title"
->
+<section id="membership" class="section section--ink" aria-labelledby="join">
   <div class="container">
     <header class="section__head">
-      <h2 id="membership-title">Membership</h2>
+      <!-- The Join CTA anchors here (#join), not on the plan list. -->
+      <h2 id="join">Membership</h2>
       <p class="plans__head-line">
         <span class="fill plans__fill" data-fill="prices">
           Prices to be announced
@@ -17,15 +22,27 @@ import { membershipPlans } from "../data/membership";
       </p>
     </header>
 
-    <ol id="join" class="plans">
+    <ol class="plans">
       {membershipPlans.map((plan) => (
         <li class="plans__row">
           <h3 class="plans__name">{plan.name}</h3>
           <p class="plans__cadence">per {plan.cadence}</p>
+          <div class="plans__action">
+            <Button
+              href={telHref}
+              size="sm"
+              aria-label={`Enquire about the ${plan.name} plan by phone`}
+            >
+              Enquire by phone
+            </Button>
+          </div>
         </li>
       ))}
     </ol>
 
+    <p class="plans__desk">
+      Prefer to join in person? Visit the front desk and staff will set you up.
+    </p>
     <p class="plans__note">Online joining is not connected yet.</p>
   </div>
 </section>
@@ -41,7 +58,7 @@ import { membershipPlans } from "../data/membership";
   .plans__row {
     display: grid;
     gap: var(--space-2xs);
-    align-items: baseline;
+    align-items: center;
     padding-block: var(--space-lg);
     border-bottom: var(--rule-hair) solid var(--color-rule);
   }
@@ -60,27 +77,29 @@ import { membershipPlans } from "../data/membership";
     font-size: var(--text-sm);
   }
 
+  .plans__desk {
+    margin-top: var(--space-lg);
+    color: var(--color-paper);
+  }
+
   /* On the ink band the blank takes the paper, not the muted grey. */
   .plans__fill {
     color: var(--color-paper);
     border-color: color-mix(in oklab, var(--color-paper) 45%, transparent);
   }
 
+  /* The status line stays, but subordinate to the two real actions. */
   .plans__note {
-    margin-top: var(--space-lg);
-    color: var(--color-paper);
+    margin-top: var(--space-xs);
+    color: color-mix(in oklab, var(--color-paper) 65%, transparent);
     font-size: var(--text-sm);
   }
 
   @media (min-width: 48rem) {
     .plans__row {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      grid-template-columns: minmax(0, 1fr) auto auto;
       gap: var(--gap-columns);
       padding-block: var(--space-xl);
-    }
-
-    .plans__cadence {
-      justify-self: end;
     }
   }
 </style>

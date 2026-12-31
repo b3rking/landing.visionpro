@@ -5,6 +5,8 @@ interface Props {
   size?: "md" | "sm";
   type?: "button" | "submit";
   disabled?: boolean;
+  /** Accessible name when the visible label is not unique on the page. */
+  "aria-label"?: string;
   class?: string;
 }
 
@@ -14,6 +16,7 @@ const {
   size = "md",
   type = "button",
   disabled = false,
+  "aria-label": ariaLabel,
   class: className,
 } = Astro.props;
 
@@ -21,11 +24,16 @@ const classes = ["button", `button--${variant}`, `button--${size}`, className];
 ---
 
 {href ? (
-  <a href={href} class:list={classes}>
+  <a href={href} class:list={classes} aria-label={ariaLabel}>
     <slot />
   </a>
 ) : (
-  <button type={type} class:list={classes} disabled={disabled}>
+  <button
+    type={type}
+    class:list={classes}
+    disabled={disabled}
+    aria-label={ariaLabel}
+  >
     <slot />
   </button>
 )}
