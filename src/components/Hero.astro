@@ -70,9 +70,10 @@ const photo = readyPhoto(heroPhoto);
     border-bottom: var(--rule-bar) solid var(--color-accent);
   }
 
-  /* The poster photograph sits behind the type; the print ground is fixed. */
+  /* The poster photograph sits behind the type; the print is fixed and neutral. */
   .hero__media.duotone {
     --duotone-ground: var(--color-poster-ink);
+    --duotone-ink: var(--color-poster-paper);
     position: absolute;
     inset: 0;
   }

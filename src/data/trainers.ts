@@ -10,11 +10,12 @@ export interface Trainer {
   role: string;
   specialties: string[];
   bio: string;
-  /** Portrait slot; see media.ts and question 6.3. */
-  portrait: string | null;
   status: ContentStatus;
 }
 
+/**
+ * Portraits live in media.ts (trainerPhotos), keyed by slug - question 6.3.
+ */
 export const trainers: Trainer[] = [
   {
     slug: "trainer-one",
@@ -22,7 +23,6 @@ export const trainers: Trainer[] = [
     role: "Head coach",
     specialties: ["Strength", "Mobility"],
     bio: "Placeholder bio: replace with approved wording.",
-    portrait: null,
     status: "placeholder",
   },
   {
@@ -31,7 +31,6 @@ export const trainers: Trainer[] = [
     role: "Coach",
     specialties: ["Conditioning"],
     bio: "Placeholder bio: replace with approved wording.",
-    portrait: null,
     status: "placeholder",
   },
   {
@@ -40,7 +39,6 @@ export const trainers: Trainer[] = [
     role: "Coach",
     specialties: ["Mobility", "Conditioning"],
     bio: "Placeholder bio: replace with approved wording.",
-    portrait: null,
     status: "placeholder",
   },
 ];

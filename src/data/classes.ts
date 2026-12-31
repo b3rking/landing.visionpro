@@ -10,11 +10,12 @@ export interface GymClass {
   description: string;
   level: "Beginner" | "Intermediate" | "Advanced" | "All levels";
   durationMinutes: number;
-  /** Image slot; see media.ts and question 8. */
-  image: string | null;
   status: ContentStatus;
 }
 
+/**
+ * Class images live in media.ts (classImages), keyed by slug - question 8.
+ */
 export const classes: GymClass[] = [
   {
     slug: "strength",
@@ -22,7 +23,6 @@ export const classes: GymClass[] = [
     description: "Placeholder description: replace with approved class copy.",
     level: "All levels",
     durationMinutes: 45,
-    image: null,
     status: "placeholder",
   },
   {
@@ -31,7 +31,6 @@ export const classes: GymClass[] = [
     description: "Placeholder description: replace with approved class copy.",
     level: "All levels",
     durationMinutes: 30,
-    image: null,
     status: "placeholder",
   },
   {
@@ -40,7 +39,6 @@ export const classes: GymClass[] = [
     description: "Placeholder description: replace with approved class copy.",
     level: "Beginner",
     durationMinutes: 60,
-    image: null,
     status: "placeholder",
   },
 ];

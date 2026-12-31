@@ -201,17 +201,29 @@ textarea {
 
 /*
  * Photographs print in the ink: a duotone plate that maps every photo onto
- * one colour pair. The ground is the shadow colour, the image prints in
- * screen blend, so black stays ink and highlights come up as paper.
- * The grade never flips for dark mode (no invert, no brightness): it
- * re-derives with the tokens, and the fixed hero print pins its own ground.
+ * one colour pair. The photo is grayscaled, then a colour-blend layer inks
+ * it — content photos print in the brand orange, the hero prints neutral
+ * (the white layer only removes what is left of the chroma). Luminance
+ * always comes from the photograph, so the plate is theme-stable by
+ * construction. The grade never flips for dark mode (no invert, no
+ * brightness) and the fixed hero print pins its own ground.
  */
 .duotone {
   --duotone-ground: var(--color-ink);
+  --duotone-ink: var(--color-accent);
   position: relative;
   isolation: isolate;
   overflow: clip;
   background: var(--duotone-ground);
+}
+
+.duotone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--duotone-ink);
+  mix-blend-mode: color;
 }
 
 .duotone > img {
@@ -220,7 +232,20 @@ textarea {
   height: 100%;
   object-fit: cover;
   filter: grayscale(1);
-  mix-blend-mode: screen;
+}
+
+/*
+ * Content photos sit in a print frame: 4px radius with the hairline rule
+ * inset from the edge, like a mounted print on the sheet. The ring rides
+ * above the duotone layer.
+ */
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2);
 }
 
 /* Theme toggle: show the mode you would switch to. */

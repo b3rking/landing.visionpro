@@ -1,5 +1,6 @@
 ---
 import { classes } from "../data/classes";
+import { classImages, readyPhoto } from "../data/media";
 import { schedule } from "../data/schedule";
 import { nextClass } from "../lib/schedule";
 
@@ -17,21 +18,35 @@ const next = nextClass(schedule);
     </header>
 
     <ol class="figures">
-      {classes.map((item) => (
-        <li
-          class:list={[
-            "figures__item",
-            { "figures__item--accent": item.name === next?.className },
-          ]}
-        >
-          <p class="figures__value">
-            <span class="figures__number num">{item.durationMinutes}</span>
-            <span class="figures__unit">min</span>
-          </p>
-          <h3 class="figures__name">{item.name}</h3>
-          <p class="figures__level">{item.level}</p>
-        </li>
-      ))}
+      {classes.map((item) => {
+        const photo = readyPhoto(classImages[item.slug]);
+        return (
+          <li
+            class:list={[
+              "figures__item",
+              { "figures__item--accent": item.name === next?.className },
+            ]}
+          >
+            {photo && (
+              <div class="figures__photo duotone photo-frame">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <p class="figures__value">
+              <span class="figures__number num">{item.durationMinutes}</span>
+              <span class="figures__unit">min</span>
+            </p>
+            <h3 class="figures__name">{item.name}</h3>
+            <p class="figures__level">{item.level}</p>
+          </li>
+        );
+      })}
     </ol>
   </div>
 </section>
@@ -67,8 +82,16 @@ const next = nextClass(schedule);
   .figures__item {
     display: grid;
     gap: var(--space-xs);
+    align-content: start;
     padding-block: var(--space-lg);
     border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+
+  /* Each class cell carries one duotone still above its figure. */
+  .figures__photo {
+    aspect-ratio: 3 / 2;
+    margin-bottom: var(--space-sm);
+    border-radius: var(--radius-card);
   }
 
   .figures__value {

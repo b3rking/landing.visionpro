@@ -36,11 +36,73 @@ export const heroPhoto: PhotoSlot = {
 };
 
 /**
+ * Trainer portraits and class images, keyed by the slug in trainers.ts /
+ * classes.ts. Same dummy-preview state as the hero slot: every entry is a
+ * placeholder photo from public/media-placeholder/ (see its README) until
+ * the owner supplies approved portraits and class photos (§6.3, §8.1).
+ */
+export const trainerPhotos: Record<string, PhotoSlot> = {
+  "trainer-one": {
+    src: "/media-placeholder/trainer-one.jpg",
+    alt: "Placeholder: trainer standing with a kettlebell over one shoulder",
+    credit: "Placeholder photo, Flickr via Openverse, CC BY",
+    width: 360,
+    height: 522,
+    status: "placeholder",
+  },
+  "trainer-two": {
+    src: "/media-placeholder/trainer-two.jpg",
+    alt: "Placeholder: trainer in a black shirt standing in the gym",
+    credit: "Placeholder photo, Flickr via Openverse, CC BY",
+    width: 500,
+    height: 340,
+    status: "placeholder",
+  },
+  "trainer-three": {
+    src: "/media-placeholder/trainer-three.jpg",
+    alt: "Placeholder: trainer with crossed arms next to a dumbbell rack",
+    credit: "Placeholder photo, Flickr via Openverse, CC BY",
+    width: 770,
+    height: 1024,
+    status: "placeholder",
+  },
+};
+
+export const classImages: Record<string, PhotoSlot> = {
+  strength: {
+    src: "/media-placeholder/class-strength.jpg",
+    alt: "Placeholder: a lifter pulling a loaded barbell from the floor",
+    credit: "Placeholder photo, Flickr via Openverse, CC BY",
+    width: 1024,
+    height: 680,
+    status: "placeholder",
+  },
+  conditioning: {
+    src: "/media-placeholder/class-conditioning.jpg",
+    alt: "Placeholder: a member throwing a medicine ball mid-crunch",
+    credit: "Placeholder photo, Flickr via Openverse, CC BY",
+    width: 1024,
+    height: 768,
+    status: "placeholder",
+  },
+  mobility: {
+    src: "/media-placeholder/class-mobility.jpg",
+    alt: "Placeholder: a class holding a warrior pose on yoga mats",
+    credit: "Placeholder photo, Flickr via Openverse, CC BY",
+    width: 1024,
+    height: 768,
+    status: "placeholder",
+  },
+};
+
+/**
  * A slot narrowed to render-ready values, or null while anything is
  * missing. Pages render the photo only when this returns non-null, so an
- * incomplete slot can never half-ship.
+ * incomplete slot can never half-ship. Registry lookups may miss, so an
+ * undefined slot also reads as pending.
  */
-export function readyPhoto(slot: PhotoSlot) {
+export function readyPhoto(slot: PhotoSlot | undefined) {
+  if (!slot) return null;
   if (slot.src === null || slot.alt === null) return null;
   if (slot.width === null || slot.height === null) return null;
   return {
