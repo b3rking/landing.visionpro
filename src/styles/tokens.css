@@ -1,0 +1,82 @@
+/*
+ * Design tokens for Vision Pro.
+ * One accent (orange, from the logo) plus neutral derivatives.
+ * Light is the default; dark re-derives the same tokens.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Palette */
+  --color-paper: oklch(97% 0.006 52);
+  --color-paper-2: oklch(94% 0.008 52);
+  --color-paper-3: oklch(90% 0.01 52);
+  --color-ink: oklch(16% 0.012 52);
+  --color-ink-2: oklch(24% 0.01 52);
+  --color-muted: oklch(48% 0.01 52);
+  --color-rule: oklch(78% 0.008 52);
+  --color-rule-2: oklch(32% 0.01 52);
+  --color-accent: oklch(71.9% 0.1737 52.1);
+  --color-accent-ink: oklch(16% 0.012 52);
+  --color-accent-deep: oklch(52% 0.14 48);
+  --color-focus: var(--color-accent-deep);
+
+  /* Type */
+  --font-display: "Saira Condensed", ui-sans-serif, sans-serif;
+  --font-body: "Albert Sans", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-display-s: 3rem;
+  --text-display: 4.5rem;
+  --text-display-l: 6rem;
+
+  /* Rules, radii, motion */
+  --rule-hair: 1px;
+  --rule-bar: 2px;
+  --radius-card: 4px;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-mode="light"] {
+  color-scheme: light;
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(15% 0.008 52);
+  --color-paper-2: oklch(18% 0.008 52);
+  --color-paper-3: oklch(21% 0.008 52);
+  --color-ink: oklch(94% 0.008 52);
+  --color-ink-2: oklch(86% 0.008 52);
+  --color-muted: oklch(68% 0.008 52);
+  --color-rule: oklch(30% 0.008 52);
+  --color-rule-2: oklch(60% 0.008 52);
+  --color-accent: oklch(74% 0.15 52);
+  --color-accent-deep: oklch(62% 0.16 50);
+  --color-focus: var(--color-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    color-scheme: dark;
+    --color-paper: oklch(15% 0.008 52);
+    --color-paper-2: oklch(18% 0.008 52);
+    --color-paper-3: oklch(21% 0.008 52);
+    --color-ink: oklch(94% 0.008 52);
+    --color-ink-2: oklch(86% 0.008 52);
+    --color-muted: oklch(68% 0.008 52);
+    --color-rule: oklch(30% 0.008 52);
+    --color-rule-2: oklch(60% 0.008 52);
+    --color-accent: oklch(74% 0.15 52);
+    --color-accent-deep: oklch(62% 0.16 50);
+    --color-focus: var(--color-accent);
+  }
+}
