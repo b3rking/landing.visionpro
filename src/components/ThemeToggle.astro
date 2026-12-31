@@ -1,0 +1,121 @@
+---
+// Keyboard-operable light/dark switch. The saved choice is applied before
+// first paint by the inline script in the page head; without one, the tokens
+// follow the OS preference. See tokens.css for both palettes.
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle>
+  <svg
+    class="theme-toggle-icon theme-toggle-icon--moon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+  </svg>
+  <svg
+    class="theme-toggle-icon theme-toggle-icon--sun"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+  </svg>
+  <span class="visually-hidden" data-theme-toggle-label>
+    Switch theme
+  </span>
+</button>
+
+<script>
+  const STORAGE_KEY = "theme";
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>(
+    "[data-theme-toggle]",
+  );
+
+  if (toggle) {
+    const label = toggle.querySelector("[data-theme-toggle-label]");
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const stored = (): string | null => {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch {
+        return null;
+      }
+    };
+    const current = (): "light" | "dark" =>
+      root.dataset.mode === "light" || root.dataset.mode === "dark"
+        ? root.dataset.mode
+        : scheme.matches
+          ? "dark"
+          : "light";
+
+    const render = () => {
+      if (label)
+        label.textContent = `Switch to ${current() === "dark" ? "light" : "dark"} theme`;
+    };
+
+    toggle.addEventListener("click", () => {
+      const next = current() === "dark" ? "light" : "dark";
+      root.dataset.mode = next;
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Private mode or blocked storage: the choice just won't persist.
+      }
+      render();
+    });
+
+    // Keep the label honest when the OS changes and nothing is saved.
+    scheme.addEventListener("change", () => {
+      if (!stored()) render();
+    });
+
+    render();
+  }
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    color: var(--color-ink);
+    background: transparent;
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .theme-toggle:hover {
+    background: var(--color-paper-2);
+    border-color: var(--color-rule-2);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: var(--rule-bar) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .theme-toggle-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+</style>

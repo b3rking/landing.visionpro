@@ -1,11 +1,27 @@
 ---
 import { Font } from "astro:assets";
+import ThemeToggle from "../components/ThemeToggle.astro";
 import "../styles/global.css";
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Apply the saved theme before first paint; without a saved choice the
+      // tokens follow the OS via prefers-color-scheme. Keep the key in sync
+      // with ThemeToggle.astro.
+      (function () {
+        try {
+          var mode = localStorage.getItem("theme");
+          if (mode === "light" || mode === "dark") {
+            document.documentElement.setAttribute("data-mode", mode);
+          }
+        } catch (e) {
+          // Storage blocked: fall back to the OS preference.
+        }
+      })();
+    </script>
     <Font cssVariable="--font-saira-condensed" preload />
     <Font cssVariable="--font-albert-sans" />
     <Font cssVariable="--font-jetbrains-mono" />
@@ -16,6 +32,17 @@ import "../styles/global.css";
     <title>Vision Pro</title>
   </head>
   <body>
+    <header class="site-header">
+      <ThemeToggle />
+    </header>
     <h1>Vision Pro</h1>
   </body>
 </html>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem 1.25rem;
+  }
+</style>
