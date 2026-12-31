@@ -1,13 +1,30 @@
 ---
+import { Image } from "astro:assets";
 import Button from "./Button.astro";
 import { hero } from "../data/home";
+import { heroPhoto, readyPhoto } from "../data/media";
 import { schedule } from "../data/schedule";
 import { nextClass } from "../lib/schedule";
 
 const next = nextClass(schedule);
+// Nothing renders while the client's photo is pending (data/media.ts).
+const photo = readyPhoto(heroPhoto);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
+  {photo && (
+    <div class="hero__media duotone">
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  )}
   <div class="container hero__inner">
     {next && (
       <div class="hero__strip">
@@ -45,6 +62,7 @@ const next = nextClass(schedule);
    * the brand's dark ground is a print, not a theme surface.
    */
   .hero {
+    position: relative;
     display: flex;
     min-height: 92svh;
     background: var(--color-poster-ink);
@@ -52,7 +70,15 @@ const next = nextClass(schedule);
     border-bottom: var(--rule-bar) solid var(--color-accent);
   }
 
+  /* The poster photograph sits behind the type; the print ground is fixed. */
+  .hero__media.duotone {
+    --duotone-ground: var(--color-poster-ink);
+    position: absolute;
+    inset: 0;
+  }
+
   .hero__inner {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-2xl);
