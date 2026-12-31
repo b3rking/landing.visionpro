@@ -1,0 +1,100 @@
+---
+// Shared page shell: document head defaults, skip link, landmarks and the
+// site header/footer. Pages provide their own <main> content via the slot.
+import { Font } from "astro:assets";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import "../styles/global.css";
+
+interface Props {
+  /** Page-specific title. The layout appends the site name. */
+  title?: string;
+  /** Page description. Omitted until approved copy exists for the page. */
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const siteName = "Vision Pro";
+const pageTitle = title ? `${title} · ${siteName}` : siteName;
+
+// Canonical links only once a production URL is configured (astro.config.mjs
+// `site`); never guess the domain.
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : undefined;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      // Apply the saved theme before first paint; without a saved choice the
+      // tokens follow the OS via prefers-color-scheme. Keep the key in sync
+      // with ThemeToggle.astro.
+      (function () {
+        try {
+          var mode = localStorage.getItem("theme");
+          if (mode === "light" || mode === "dark") {
+            document.documentElement.setAttribute("data-mode", mode);
+          }
+        } catch (e) {
+          // Storage blocked: fall back to the OS preference.
+        }
+      })();
+    </script>
+    <Font cssVariable="--font-saira-condensed" preload />
+    <Font cssVariable="--font-albert-sans" />
+    <Font cssVariable="--font-jetbrains-mono" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.625rem 1rem;
+    color: var(--color-accent-ink);
+    background: var(--color-accent);
+    border-radius: var(--radius-card);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    /* Hidden by transform only, so it stays in the accessibility tree. */
+    transform: translateY(calc(-100% - 1rem));
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: var(--rule-bar) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* The skip link moves focus here; no ring is needed on the landmark. */
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skip-link {
+      transition: none;
+    }
+  }
+</style>

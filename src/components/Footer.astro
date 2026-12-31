@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="site-footer__top">
+  <div class="site-footer__top container">
     <div class="site-footer__brand">
       <Logo />
       <p class="site-footer__name">Vision Pro</p>
@@ -73,7 +73,7 @@ const year = new Date().getFullYear();
     )}
   </div>
 
-  <div class="site-footer__bottom">
+  <div class="site-footer__bottom container">
     <p class="site-footer__copyright">© {year} Vision Pro</p>
     {legal.length > 0 && (
       <ul class="site-footer__list site-footer__list--inline">
@@ -98,9 +98,7 @@ const year = new Date().getFullYear();
   .site-footer__top {
     display: grid;
     gap: 2rem;
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 2.5rem 1.25rem;
+    padding-block: 2.5rem;
   }
 
   .site-footer__brand {
@@ -169,9 +167,7 @@ const year = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 1rem 1.25rem;
+    padding-block: 1rem;
     border-top: var(--rule-hair) solid var(--color-rule);
   }
 

@@ -1,5 +1,11 @@
 @import "./tokens.css";
 
+/*
+ * Shared shell. One responsive scale: media queries cannot read custom
+ * properties, so breakpoints stay literal - 48rem is where the primary nav
+ * appears and gutters widen. Keep component queries on the same value.
+ */
+
 *,
 *::before,
 *::after {
@@ -26,6 +32,26 @@ body {
 
 main {
   flex: 1;
+}
+
+/* Capped, centred content column used by the shell and page sections. */
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+/* Base focus ring; components refine offset or radius as needed. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: var(--rule-bar) solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 /* Accessible label that stays out of sight. */

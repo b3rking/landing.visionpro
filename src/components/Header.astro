@@ -3,10 +3,22 @@ import Button from "./Button.astro";
 import Logo from "./Logo.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { joinHref, primaryNav } from "../data/nav";
+
+// Active state for route-based links; in-page anchors ("/#classes") have no
+// route of their own to be current. Trailing slashes are tolerated because
+// the policy is not decided yet.
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isActive = (href: string) => {
+  if (href.includes("#")) return false;
+  const target = href.replace(/\/+$/, "") || "/";
+  return target === "/"
+    ? path === "/"
+    : path === target || path.startsWith(`${target}/`);
+};
 ---
 
 <header class="site-header">
-  <div class="site-header__bar">
+  <div class="site-header__bar container">
     <a class="site-header__brand" href="/" aria-label="Vision Pro - home">
       <Logo />
     </a>
@@ -15,7 +27,11 @@ import { joinHref, primaryNav } from "../data/nav";
       <ul class="site-header__list">
         {primaryNav.map((item) => (
           <li>
-            <a class="site-header__link" href={item.href}>
+            <a
+              class="site-header__link"
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
               {item.label}
             </a>
           </li>
@@ -43,7 +59,11 @@ import { joinHref, primaryNav } from "../data/nav";
       <ul class="site-header__panel-list">
         {primaryNav.map((item) => (
           <li>
-            <a class="site-header__panel-link" href={item.href}>
+            <a
+              class="site-header__panel-link"
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
               {item.label}
             </a>
           </li>
@@ -97,9 +117,7 @@ import { joinHref, primaryNav } from "../data/nav";
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 0.75rem 1.25rem;
+    padding-block: 0.75rem;
   }
 
   .site-header__brand {
@@ -134,6 +152,14 @@ import { joinHref, primaryNav } from "../data/nav";
   .site-header__link:hover {
     color: var(--color-ink);
     text-decoration: underline;
+  }
+
+  .site-header__link[aria-current="page"] {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-focus);
+    text-decoration-thickness: var(--rule-bar);
+    text-underline-offset: 0.4em;
   }
 
   .site-header__link:focus-visible {
@@ -203,6 +229,13 @@ import { joinHref, primaryNav } from "../data/nav";
 
   .site-header__panel-link:hover {
     text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-header__panel-link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--color-focus);
+    text-decoration-thickness: var(--rule-bar);
     text-underline-offset: 0.25em;
   }
 
