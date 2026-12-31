@@ -1,0 +1,95 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  name?: string;
+  checked?: boolean;
+  required?: boolean;
+  disabled?: boolean;
+  hint?: string;
+  error?: string;
+}
+
+const {
+  id,
+  label,
+  name,
+  checked = false,
+  required = false,
+  disabled = false,
+  hint,
+  error,
+} = Astro.props;
+
+const describedBy =
+  [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") ||
+  undefined;
+---
+
+<div class:list={["checkbox", error && "checkbox--error"]}>
+  <input
+    id={id}
+    class="checkbox__control"
+    type="checkbox"
+    name={name}
+    checked={checked}
+    required={required}
+    disabled={disabled}
+    aria-describedby={describedBy}
+    aria-invalid={error ? "true" : undefined}
+  />
+  <label class="checkbox__label" for={id}>
+    {label}
+  </label>
+  {hint && (
+    <p class="checkbox__hint" id={`${id}-hint`}>
+      {hint}
+    </p>
+  )}
+  {error && (
+    <p class="checkbox__error" id={`${id}-error`}>
+      {error}
+    </p>
+  )}
+</div>
+
+<style>
+  .checkbox {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.625rem;
+    align-items: start;
+  }
+
+  .checkbox__control {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--color-accent);
+  }
+
+  .checkbox__control:focus-visible {
+    outline: var(--rule-bar) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .checkbox__label {
+    font-size: var(--text-sm);
+  }
+
+  .checkbox__hint,
+  .checkbox__error {
+    grid-column: 2;
+    margin: 0;
+    font-size: var(--text-xs);
+  }
+
+  .checkbox__hint {
+    color: var(--color-muted);
+  }
+
+  .checkbox__error {
+    color: var(--color-accent-deep);
+    font-weight: 500;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
-import ThemeToggle from "../components/ThemeToggle.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
 import "../styles/global.css";
 ---
 
@@ -32,17 +33,29 @@ import "../styles/global.css";
     <title>Vision Pro</title>
   </head>
   <body>
-    <header class="site-header">
-      <ThemeToggle />
-    </header>
-    <h1>Vision Pro</h1>
+    <Header />
+    <main class="page">
+      <h1 class="page__title">Vision Pro</h1>
+    </main>
+    <Footer />
   </body>
 </html>
 
 <style>
-  .site-header {
-    display: flex;
-    justify-content: flex-end;
-    padding: 1rem 1.25rem;
+  .page {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .page__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-display-s);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
   }
 </style>

@@ -1,0 +1,191 @@
+---
+import Logo from "./Logo.astro";
+import { primaryNav, type NavItem } from "../data/nav";
+
+interface Props {
+  address?: string;
+  hours?: string;
+  email?: string;
+  phone?: string;
+  social?: NavItem[];
+  legal?: NavItem[];
+}
+
+const { address, hours, email, phone, social = [], legal = [] } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <div class="site-footer__brand">
+      <Logo />
+      <p class="site-footer__name">Vision Pro</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul class="site-footer__list">
+        {primaryNav.map((item) => (
+          <li>
+            <a class="site-footer__link" href={item.href}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {(address || hours || email || phone) && (
+      <div class="site-footer__facts">
+        {address && <p>{address}</p>}
+        {hours && <p>{hours}</p>}
+        {email && (
+          <p>
+            <a class="site-footer__link" href={`mailto:${email}`}>
+              {email}
+            </a>
+          </p>
+        )}
+        {phone && (
+          <p>
+            <a
+              class="site-footer__link"
+              href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+            >
+              {phone}
+            </a>
+          </p>
+        )}
+      </div>
+    )}
+
+    {social.length > 0 && (
+      <nav class="site-footer__nav" aria-label="Social">
+        <ul class="site-footer__list">
+          {social.map((item) => (
+            <li>
+              <a class="site-footer__link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+
+  <div class="site-footer__bottom">
+    <p class="site-footer__copyright">© {year} Vision Pro</p>
+    {legal.length > 0 && (
+      <ul class="site-footer__list site-footer__list--inline">
+        {legal.map((item) => (
+          <li>
+            <a class="site-footer__link" href={item.href}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    border-top: var(--rule-bar) solid var(--color-rule-2);
+  }
+
+  .site-footer__top {
+    display: grid;
+    gap: 2rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+  }
+
+  .site-footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .site-footer__brand :global(.logo) {
+    width: 1.75rem;
+  }
+
+  .site-footer__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+  }
+
+  .site-footer__list {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .site-footer__list--inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .site-footer__link {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-footer__link:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+
+  .site-footer__link:focus-visible {
+    outline: var(--rule-bar) solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-card);
+  }
+
+  .site-footer__facts {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__facts p {
+    margin: 0 0 0.5rem;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .site-footer__copyright {
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__top {
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

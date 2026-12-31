@@ -1,0 +1,26 @@
+---
+// The Vision Pro mark (figure only). Decorative: the surrounding link or
+// text always carries the name, so it is hidden from assistive tech.
+import logo from "../assets/brand/vision-pro-logo.svg?raw";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={["logo", className]} aria-hidden="true" set:html={logo} />
+
+<style>
+  .logo {
+    display: inline-block;
+    color: inherit;
+  }
+
+  .logo :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

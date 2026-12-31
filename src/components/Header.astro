@@ -1,0 +1,229 @@
+---
+import Button from "./Button.astro";
+import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { joinHref, primaryNav } from "../data/nav";
+---
+
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="site-header__brand" href="/" aria-label="Vision Pro - home">
+      <Logo />
+    </a>
+
+    <nav class="site-header__nav" aria-label="Primary">
+      <ul class="site-header__list">
+        {primaryNav.map((item) => (
+          <li>
+            <a class="site-header__link" href={item.href}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <ThemeToggle />
+      <Button href={joinHref}>Join</Button>
+      <button
+        type="button"
+        class="site-header__menu-button"
+        aria-expanded="false"
+        aria-controls="site-menu"
+        data-menu-toggle
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <div class="site-header__panel" id="site-menu" data-menu-panel hidden>
+    <nav aria-label="Primary, mobile">
+      <ul class="site-header__panel-list">
+        {primaryNav.map((item) => (
+          <li>
+            <a class="site-header__panel-link" href={item.href}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <Button href={joinHref}>Join</Button>
+  </div>
+</header>
+
+<script>
+  const menuButton =
+    document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menuPanel = document.querySelector<HTMLElement>("[data-menu-panel]");
+
+  if (menuButton && menuPanel) {
+    const setOpen = (open: boolean) => {
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuPanel.hidden = !open;
+    };
+
+    const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+
+    menuButton.addEventListener("click", () => setOpen(!isOpen()));
+
+    menuPanel.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) {
+        setOpen(false);
+        menuButton.focus();
+      }
+    });
+
+    const wide = window.matchMedia("(min-width: 48rem)");
+    wide.addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    color: var(--color-ink);
+  }
+
+  .site-header__brand :global(.logo) {
+    width: 2.25rem;
+  }
+
+  .site-header__nav {
+    display: none;
+  }
+
+  .site-header__list {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .site-header__link {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-header__link:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+
+  .site-header__link:focus-visible {
+    outline: var(--rule-bar) solid var(--color-focus);
+    outline-offset: 4px;
+    border-radius: var(--radius-card);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .site-header__actions :global(.button) {
+    display: none;
+  }
+
+  .site-header__menu-button {
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    background: transparent;
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    cursor: pointer;
+  }
+
+  .site-header__menu-button:hover {
+    border-color: var(--color-rule-2);
+  }
+
+  .site-header__menu-button:focus-visible {
+    outline: var(--rule-bar) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .site-header__panel {
+    display: grid;
+    gap: 1rem;
+    padding: 0.5rem 1.25rem 1.25rem;
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .site-header__panel[hidden] {
+    display: none;
+  }
+
+  .site-header__panel-list {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .site-header__panel-link {
+    display: block;
+    padding: 0.625rem 0;
+    color: var(--color-ink);
+    font-size: var(--text-lg);
+    text-decoration: none;
+  }
+
+  .site-header__panel-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-header__panel-link:focus-visible {
+    outline: var(--rule-bar) solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-card);
+  }
+
+  @media (min-width: 48rem) {
+    .site-header__nav {
+      display: block;
+    }
+
+    .site-header__actions :global(.button) {
+      display: inline-flex;
+    }
+
+    .site-header__menu-button,
+    .site-header__panel {
+      display: none;
+    }
+  }
+</style>
