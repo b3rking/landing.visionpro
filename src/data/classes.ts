@@ -10,6 +10,8 @@ export interface GymClass {
   description: string;
   level: "Beginner" | "Intermediate" | "Advanced" | "All levels";
   durationMinutes: number;
+  /** Icon name for the class card label (Icon.astro registry). */
+  icon: string;
   status: ContentStatus;
 }
 
@@ -23,6 +25,7 @@ export const classes: GymClass[] = [
     description: "Placeholder description: replace with approved class copy.",
     level: "All levels",
     durationMinutes: 45,
+    icon: "dumbbell",
     status: "placeholder",
   },
   {
@@ -31,6 +34,7 @@ export const classes: GymClass[] = [
     description: "Placeholder description: replace with approved class copy.",
     level: "All levels",
     durationMinutes: 30,
+    icon: "heart-pulse",
     status: "placeholder",
   },
   {
@@ -39,6 +43,7 @@ export const classes: GymClass[] = [
     description: "Placeholder description: replace with approved class copy.",
     level: "Beginner",
     durationMinutes: 60,
+    icon: "leaf",
     status: "placeholder",
   },
 ];

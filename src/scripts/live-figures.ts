@@ -29,16 +29,13 @@ function tick() {
     timeEl.textContent = `${next.day} ${next.time}`;
   }
 
-  // The schedule sheet: today's day block, the next class row.
+  // The schedule sheet: today's rows and the next class row (flat sheet,
+  // one row per entry with its day in data-day).
   const today = weekdays[now.todayIndex];
-  for (const day of document.querySelectorAll<HTMLElement>(
-    ".sheet__day[data-day]",
-  )) {
-    day.classList.toggle("is-today", day.dataset.day === today);
-  }
   for (const row of document.querySelectorAll<HTMLElement>(
     ".sheet__row[data-entry-id]",
   )) {
+    row.classList.toggle("is-today", row.dataset.day === today);
     row.classList.toggle("is-next", row.dataset.entryId === next?.id);
   }
 }

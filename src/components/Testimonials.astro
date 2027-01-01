@@ -1,0 +1,103 @@
+---
+import Icon from "./Icon.astro";
+import { testimonials } from "../data/testimonials";
+---
+
+<section class="testimonials" aria-labelledby="testimonials-title">
+  <p class="eyebrow">Testimonials</p>
+  <h2 id="testimonials-title" class="testimonials__title">
+    What our <span class="testimonials__accent">members say</span>
+  </h2>
+  <p class="testimonials__line">
+    Member voices - quotes arrive with the owner's approved copy.
+  </p>
+
+  <ul class="testimonials__grid">
+    {testimonials.map((testimonial) => (
+      <li class="testimonials__card">
+        <Icon name="quote" class="testimonials__icon" />
+        {testimonial.quote ? (
+          <blockquote class="testimonials__quote">
+            <p>"{testimonial.quote}"</p>
+          </blockquote>
+        ) : (
+          <p class="fill testimonials__blank">Member quote to be confirmed</p>
+        )}
+        {testimonial.name ? (
+          <p class="testimonials__name">{testimonial.name}</p>
+        ) : null}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .testimonials {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+  }
+
+  .testimonials__title {
+    max-width: 16ch;
+    font-size: var(--text-2xl);
+  }
+
+  .testimonials__accent {
+    color: var(--color-accent-text);
+  }
+
+  .testimonials__line {
+    max-width: 40ch;
+    color: var(--color-muted);
+  }
+
+  .testimonials__grid {
+    display: grid;
+    gap: var(--space-md);
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .testimonials__card {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    padding: var(--space-lg);
+    background: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+  }
+
+  .testimonials__icon {
+    color: var(--color-accent-text);
+    font-size: 1.5rem;
+  }
+
+  .testimonials__quote {
+    margin: 0;
+  }
+
+  .testimonials__quote p {
+    color: var(--color-ink-2);
+    line-height: 1.5;
+  }
+
+  .testimonials__blank {
+    justify-self: start;
+    font-size: var(--text-sm);
+  }
+
+  .testimonials__name {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .testimonials__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

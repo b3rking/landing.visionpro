@@ -1,5 +1,6 @@
 ---
 import Button from "./Button.astro";
+import Icon from "./Icon.astro";
 import { membershipPlans } from "../data/membership";
 import { site } from "../data/site";
 
@@ -10,57 +11,167 @@ import { site } from "../data/site";
 const telHref = `tel:${site.contact.phone.replace(/[^+\d]/g, "")}`;
 ---
 
-<section id="membership" class="section section--ink" aria-labelledby="join">
-  <div class="container">
-    <header class="section__head">
+<section
+  id="membership"
+  class="section section--ink membership"
+  aria-labelledby="join"
+>
+  <div class="container membership__grid">
+    <header class="membership__intro">
       <!-- The Join CTA anchors here (#join), not on the plan list. -->
-      <h2 id="join">Membership</h2>
-      <p class="plans__head-line">
-        <span class="fill plans__fill" data-fill="prices">
+      <p class="eyebrow">Membership plans</p>
+      <h2 id="join" class="membership__title">
+        Choose the plan <span class="membership__accent">that fits you</span>
+      </h2>
+      <p class="membership__sentence">
+        Flexible plans for every budget and goal.
+      </p>
+      <p class="membership__fill">
+        <span class="fill membership__blank" data-fill="prices">
           Prices to be announced
         </span>
       </p>
+      <p class="membership__sticker">No excuses.</p>
     </header>
 
     <ol class="plans">
       {membershipPlans.map((plan) => (
-        <li class="plans__row">
+        <li
+          class:list={[
+            "plans__card",
+            { "plans__card--featured": plan.featured },
+          ]}
+        >
+          {plan.featured && <p class="plans__badge">Most popular</p>}
           <h3 class="plans__name">{plan.name}</h3>
-          <p class="plans__cadence">per {plan.cadence}</p>
-          <div class="plans__action">
-            <Button
-              href={telHref}
-              size="sm"
-              aria-label={`Enquire about the ${plan.name} plan by phone`}
-            >
-              Enquire by phone
-            </Button>
-          </div>
+          <p class="plans__price num">
+            {plan.price ? (
+              <span class="plans__figure">{plan.price}</span>
+            ) : (
+              <span class="fill plans__price-blank">Price to be announced</span>
+            )}
+            <span class="plans__cadence">per {plan.cadence}</span>
+          </p>
+          <ul class="plans__inclusions">
+            {plan.inclusions.map((item) => (
+              <li class="plans__inclusion">
+                <Icon name="check" class="plans__check" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <Button
+            href={telHref}
+            size="sm"
+            variant={plan.featured ? "primary" : "secondary"}
+            aria-label={`Enquire about the ${plan.name} plan by phone`}
+          >
+            Get started
+          </Button>
         </li>
       ))}
     </ol>
+  </div>
 
-    <p class="plans__desk">
+  <div class="container membership__desk">
+    <p>
       Prefer to join in person? Visit the front desk and staff will set you up.
     </p>
-    <p class="plans__note">Online joining is not connected yet.</p>
+    <p class="membership__note">Online joining is not connected yet.</p>
   </div>
 </section>
 
 <style>
-  .plans {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-    border-top: var(--rule-bar) solid var(--color-rule);
+  /* The decision section keeps its fixed dark band in both themes. */
+  .membership {
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 
-  .plans__row {
+  .membership__grid {
     display: grid;
-    gap: var(--space-2xs);
-    align-items: center;
-    padding-block: var(--space-lg);
-    border-bottom: var(--rule-hair) solid var(--color-rule);
+    gap: var(--space-xl);
+  }
+
+  .membership__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .membership__title {
+    max-width: 16ch;
+  }
+
+  .membership__accent {
+    color: var(--color-accent);
+  }
+
+  .membership__sentence {
+    color: color-mix(in oklab, var(--color-paper) 85%, transparent);
+  }
+
+  /* On the ink band the blank takes the paper, not the muted grey. */
+  .membership__blank {
+    color: var(--color-paper);
+    border-color: color-mix(in oklab, var(--color-paper) 45%, transparent);
+  }
+
+  /* The motivational sticker echoes the reference layout's brush mark. */
+  .membership__sticker {
+    margin-top: var(--space-lg);
+    padding: var(--space-xs) var(--space-lg);
+    color: var(--color-accent-ink);
+    background: var(--color-accent);
+    border-radius: var(--space-2xs);
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+  }
+
+  .plans {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plans__card {
+    position: relative;
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    padding: var(--space-xl) var(--space-lg);
+    background: color-mix(in oklab, var(--color-paper) 7%, transparent);
+    border: var(--rule-hair) solid
+      color-mix(in oklab, var(--color-paper) 22%, transparent);
+    border-radius: var(--radius-card);
+  }
+
+  .plans__card--featured {
+    border: var(--rule-bar) solid var(--color-accent);
+  }
+
+  .plans__badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin: 0;
+    padding: var(--space-2xs) var(--space-md);
+    color: var(--color-accent-ink);
+    background: var(--color-accent);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: translate(-50%, -50%);
   }
 
   .plans__name {
@@ -68,38 +179,80 @@ const telHref = `tel:${site.contact.phone.replace(/[^+\d]/g, "")}`;
     font-size: var(--text-2xl);
   }
 
-  .plans__head-line {
-    color: var(--color-paper);
+  .plans__price {
+    display: grid;
+    gap: var(--space-2xs);
   }
 
-  .plans__cadence {
-    color: var(--color-paper);
+  .plans__figure {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+  }
+
+  .plans__price-blank {
+    display: inline-block;
     font-size: var(--text-sm);
   }
 
-  .plans__desk {
-    margin-top: var(--space-lg);
-    color: var(--color-paper);
+  .plans__cadence {
+    color: color-mix(in oklab, var(--color-paper) 65%, transparent);
+    font-size: var(--text-sm);
   }
 
-  /* On the ink band the blank takes the paper, not the muted grey. */
-  .plans__fill {
-    color: var(--color-paper);
-    border-color: color-mix(in oklab, var(--color-paper) 45%, transparent);
+  .plans__inclusions {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  /* The status line stays, but subordinate to the two real actions. */
-  .plans__note {
+  .plans__inclusion {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: color-mix(in oklab, var(--color-paper) 85%, transparent);
+    font-size: var(--text-sm);
+  }
+
+  .plans__check {
+    color: var(--color-accent);
+    font-size: 1rem;
+  }
+
+  /* On the ink band the outlined control takes the paper. */
+  .plans :global(.button--secondary) {
+    color: var(--color-paper);
+    border-color: var(--color-paper);
+  }
+
+  .membership__desk {
+    margin-top: var(--space-xl);
+  }
+
+  .membership__desk p {
+    max-width: 60ch;
+  }
+
+  /* The status line stays, but subordinate to the real actions. */
+  .membership__note {
     margin-top: var(--space-xs);
     color: color-mix(in oklab, var(--color-paper) 65%, transparent);
     font-size: var(--text-sm);
   }
 
-  @media (min-width: 48rem) {
-    .plans__row {
-      grid-template-columns: minmax(0, 1fr) auto auto;
+  @media (min-width: 60rem) {
+    .membership__grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
       gap: var(--gap-columns);
-      padding-block: var(--space-xl);
+      align-items: start;
+    }
+
+    .plans {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

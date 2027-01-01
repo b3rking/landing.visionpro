@@ -1,19 +1,64 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
+import Features from "../components/Features.astro";
+import About from "../components/About.astro";
 import Classes from "../components/Classes.astro";
 import Schedule from "../components/Schedule.astro";
 import Trainers from "../components/Trainers.astro";
-import Proof from "../components/Proof.astro";
 import Membership from "../components/Membership.astro";
+import Testimonials from "../components/Testimonials.astro";
+import BlogTeaser from "../components/BlogTeaser.astro";
 import { homeMeta } from "../data/home";
 ---
 
 <BaseLayout description={homeMeta.description}>
   <Hero />
+  <Features />
+  <About />
   <Classes />
-  <Schedule />
-  <Trainers />
-  <Proof />
+  <div class="band">
+    <div class="container duo">
+      <Schedule />
+      <Trainers />
+    </div>
+  </div>
   <Membership />
+  <div class="band band--flush">
+    <div class="container duo duo--social">
+      <Testimonials />
+      <BlogTeaser />
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  /* Shared raised band behind the two side-by-side rows. */
+  .band {
+    padding-block: var(--section-gap);
+    background: var(--color-paper-2);
+    border-block: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .duo {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  /* The testimonials/blog row sits tighter under the membership band. */
+  .band--flush {
+    padding-block: var(--section-gap-s);
+    border-top: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .duo {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .duo--social {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    }
+  }
+</style>

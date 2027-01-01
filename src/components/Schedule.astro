@@ -2,151 +2,134 @@
 import { schedule, weekdays, type Weekday } from "../data/schedule";
 import { gymNow, nextClass, toMinutes } from "../lib/schedule";
 
-const dayNames: Record<Weekday, string> = {
-  Mon: "Monday",
-  Tue: "Tuesday",
-  Wed: "Wednesday",
-  Thu: "Thursday",
-  Fri: "Friday",
-  Sat: "Saturday",
-  Sun: "Sunday",
-};
+const dayOrder = new Map<Weekday, number>(
+  weekdays.map((day, index) => [day, index]),
+);
 
 const now = gymNow();
 const next = nextClass(schedule, now);
 const today = weekdays[now.todayIndex];
 
-const groups = weekdays
-  .map((day) => ({
-    day,
-    name: dayNames[day],
-    entries: schedule
-      .filter((entry) => entry.day === day)
-      .sort((a, b) => toMinutes(a.time) - toMinutes(b.time)),
-  }))
-  .filter((group) => group.entries.length > 0);
+// One flat results sheet: day, time, class, level - sorted by day then time.
+const rows = [...schedule].sort(
+  (a, b) =>
+    (dayOrder.get(a.day) ?? 0) - (dayOrder.get(b.day) ?? 0) ||
+    toMinutes(a.time) - toMinutes(b.time),
+);
 ---
 
-<section
-  id="schedule"
-  class="section section--well"
-  aria-labelledby="schedule-title"
->
-  <div class="container">
-    <header class="section__head">
-      <h2 id="schedule-title">This Week's Timetable</h2>
-    </header>
+<section id="schedule" class="schedule" aria-labelledby="schedule-title">
+  <p class="eyebrow">Class schedule</p>
+  <h2 id="schedule-title" class="schedule__title">
+    This week's timetable
+  </h2>
 
-    <div class="sheet">
-      {groups.map((group) => (
-        <div
-          class:list={["sheet__day", { "is-today": group.day === today }]}
-          data-day={group.day}
+  <div class="sheet">
+    <ul class="sheet__list">
+      {rows.map((entry) => (
+        <li
+          class:list={[
+            "sheet__row",
+            {
+              "is-today": entry.day === today,
+              "is-next": entry.id === next?.id,
+            },
+          ]}
+          data-day={entry.day}
+          data-entry-id={entry.id}
         >
-          <h3 class="sheet__day-name" id={`day-${group.day}`}>
-            {group.name}
-          </h3>
-          <ul class="sheet__list" aria-labelledby={`day-${group.day}`}>
-            {group.entries.map((entry) => (
-              <li
-                class:list={[
-                  "sheet__row",
-                  { "is-next": entry.id === next?.id },
-                ]}
-                data-entry-id={entry.id}
-              >
-                <time class="sheet__time num">{entry.time}</time>
-                <span class="sheet__class">{entry.className}</span>
-                <span class="sheet__level">{entry.level}</span>
-                <span class="sheet__trainer">{entry.trainer}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+          <span class="sheet__dayname">{entry.day}</span>
+          <time class="sheet__time num">{entry.time}</time>
+          <span class="sheet__class">{entry.className}</span>
+          <span class="sheet__level">{entry.level}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
+
+  <p class="schedule__note">
+    Times shown in the gym's local time. Book at the front desk until online
+    booking is connected.
+  </p>
 </section>
 
 <style>
+  .schedule__title {
+    margin-top: var(--space-xs);
+    font-size: var(--text-2xl);
+  }
+
+  /* The sheet is a card on the band, like the mockup's table panel. */
   .sheet {
-    border-block: var(--rule-bar) solid var(--color-rule-2);
-  }
-
-  .sheet__day {
-    display: grid;
-    gap: var(--space-xs);
-    padding-block: var(--space-lg);
-    border-bottom: var(--rule-hair) solid var(--color-rule);
-  }
-
-  .sheet__day:last-child {
-    border-bottom: 0;
-  }
-
-  /* Today sits one paper step up from the well. */
-  .sheet__day.is-today {
+    margin-top: var(--space-lg);
     background: var(--color-paper);
-  }
-
-  .sheet__day-name {
-    font-size: var(--text-lg);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
   }
 
   .sheet__list {
     display: grid;
-    padding: 0;
     margin: 0;
+    padding: 0;
     list-style: none;
   }
 
   .sheet__row {
     display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    gap: var(--space-sm) var(--space-md);
+    grid-template-columns: 3rem 4.5rem minmax(0, 1fr) auto;
+    gap: var(--space-sm);
     align-items: baseline;
-    padding-block: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
     border-top: var(--rule-hair) solid var(--color-rule);
   }
 
+  .sheet__row:first-child {
+    border-top: 0;
+  }
+
+  /* Today's rows sit one paper step up; the next class carries the accent. */
+  .sheet__row.is-today {
+    background: var(--color-paper-2);
+  }
+
+  .sheet__dayname {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
   .sheet__time {
-    padding: var(--space-2xs) var(--space-xs);
     font-family: var(--font-mono);
-    font-size: var(--text-lg);
+    font-size: var(--text-md);
     font-weight: 500;
   }
 
   .sheet__class {
     font-family: var(--font-display);
-    font-size: var(--text-xl);
+    font-size: var(--text-md);
     font-weight: var(--display-weight);
     letter-spacing: var(--tracking-display);
-    line-height: 1.1;
+    line-height: 1.2;
     text-transform: uppercase;
   }
 
-  .sheet__level,
-  .sheet__trainer {
+  .sheet__level {
     color: var(--color-muted);
     font-size: var(--text-sm);
+    text-align: end;
   }
 
   .sheet__row.is-next .sheet__time {
+    padding: 0 var(--space-2xs);
     color: var(--color-accent-ink);
     background: var(--color-accent);
-    border-radius: var(--radius-card);
+    border-radius: var(--space-2xs);
   }
 
-  @media (min-width: 48rem) {
-    .sheet__row {
-      grid-template-columns:
-        6rem minmax(0, 5fr) minmax(0, 3fr)
-        minmax(0, 3fr);
-      gap: var(--gap-columns);
-    }
-
-    .sheet__class {
-      font-size: var(--text-2xl);
-    }
+  .schedule__note {
+    margin-top: var(--space-md);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
   }
 </style>

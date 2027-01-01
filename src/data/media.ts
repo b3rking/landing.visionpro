@@ -96,6 +96,20 @@ export const classImages: Record<string, PhotoSlot> = {
 };
 
 /**
+ * The About section photograph. Same dummy-preview state as the hero slot:
+ * a placeholder photo reused from public/media-placeholder/ until the owner
+ * supplies an approved image (§8.1).
+ */
+export const aboutPhoto: PhotoSlot = {
+  src: "/media-placeholder/class-strength.jpg",
+  alt: "Placeholder: a lifter pulling a loaded barbell from the floor",
+  credit: "Placeholder photo, Flickr via Openverse, CC BY",
+  width: 1024,
+  height: 680,
+  status: "placeholder",
+};
+
+/**
  * A slot narrowed to render-ready values, or null while anything is
  * missing. Pages render the photo only when this returns non-null, so an
  * incomplete slot can never half-ship. Registry lookups may miss, so an

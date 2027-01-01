@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import { about } from "../data/home";
+import { aboutPhoto, readyPhoto } from "../data/media";
+
+// Nothing renders while the client's photo is pending (data/media.ts).
+const photo = readyPhoto(aboutPhoto);
+---
+
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <div class="about__media">
+      {photo && (
+        <div class="about__photo duotone photo-frame">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            sizes="(min-width: 60rem) 34vw, 100vw"
+            loading="lazy"
+          />
+        </div>
+      )}
+      <span class="about__slash" aria-hidden="true"></span>
+    </div>
+
+    <div class="about__copy">
+      <p class="eyebrow">{about.eyebrow}</p>
+      <h2 id="about-title" class="about__title">
+        {about.lines.map((line) => (
+          <span class={line.accent ? "about__accent" : undefined}>
+            {line.text}{" "}
+          </span>
+        ))}
+      </h2>
+      <p class="about__sentence">{about.sentence}</p>
+      <Button href={about.cta.href} variant="primary">
+        {about.cta.label}
+        <Icon name="arrow-right" />
+      </Button>
+    </div>
+
+    <ul class="about__checklist">
+      {about.checklist.map((item) => (
+        <li class="about__check-item">
+          <span class="about__check">
+            <Icon name="check" />
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .about__media {
+    position: relative;
+    max-width: 34rem;
+  }
+
+  .about__photo {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 4 / 5;
+  }
+
+  /* The accent slash runs behind the photo's lower-left corner. */
+  .about__slash {
+    position: absolute;
+    bottom: -0.75rem;
+    left: -0.75rem;
+    z-index: 0;
+    width: 45%;
+    height: 55%;
+    background: var(--color-accent);
+    transform: skewX(-12deg);
+  }
+
+  .about__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .about__title {
+    max-width: 14ch;
+  }
+
+  .about__accent {
+    color: var(--color-accent-text);
+  }
+
+  .about__sentence {
+    max-width: 42ch;
+    color: var(--color-ink-2);
+  }
+
+  .about__checklist {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about__check-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .about__check {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-accent-ink);
+    background: var(--color-accent);
+    border-radius: 50%;
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 60rem) {
+    .about__grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+      gap: var(--gap-columns);
+    }
+
+    .about__media {
+      max-width: none;
+    }
+  }
+</style>

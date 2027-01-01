@@ -11,6 +11,10 @@ export interface MembershipPlan {
   price: string | null;
   cadence: "month" | "year" | "visit";
   inclusions: string[];
+  /** The plan the section highlights. PLACEHOLDER emphasis until the
+   *  owner picks the plan to feature (CLIENT-QUESTIONS.md §7.7) - it reads
+   *  as a "most popular" badge, so it must not be guessed forever. */
+  featured?: boolean;
   status: ContentStatus;
 }
 
@@ -29,6 +33,7 @@ export const membershipPlans: MembershipPlan[] = [
     price: null,
     cadence: "year",
     inclusions: ["Placeholder inclusion"],
+    featured: true,
     status: "placeholder",
   },
   {

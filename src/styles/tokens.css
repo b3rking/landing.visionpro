@@ -21,6 +21,9 @@
   --color-accent: oklch(71.9% 0.1737 52.1);
   --color-accent-ink: oklch(16% 0.012 52);
   --color-accent-deep: oklch(52% 0.14 48);
+  /* Accent used as small text (eyebrows, icons on paper): the raw accent
+     fails contrast on light paper, so light mode reads the deep step. */
+  --color-accent-text: var(--color-accent-deep);
   --color-focus: var(--color-accent-deep);
 
   /* The hero is a fixed poster canvas: it keeps its dark plate in both modes,
@@ -63,10 +66,12 @@
   --space-3xl: 96px;
   --space-4xl: 144px;
 
-  /* Rules, radii */
+  /* Rules, radii - cards/photos take a soft 8px corner, controls a full pill
+     (the 2027-01 redesign follows the client-approved reference layout). */
   --rule-hair: 1px;
   --rule-bar: 2px;
-  --radius-card: 4px;
+  --radius-card: 8px;
+  --radius-pill: 999px;
 
   /* Layout */
   --container: 1440px;
@@ -141,6 +146,7 @@
   --color-rule-2: oklch(60% 0.008 52);
   --color-accent: oklch(74% 0.15 52);
   --color-accent-deep: oklch(62% 0.16 50);
+  --color-accent-text: var(--color-accent);
   --color-focus: var(--color-accent);
   --weight-body: 350;
 }
@@ -158,6 +164,7 @@
     --color-rule-2: oklch(60% 0.008 52);
     --color-accent: oklch(74% 0.15 52);
     --color-accent-deep: oklch(62% 0.16 50);
+    --color-accent-text: var(--color-accent);
     --color-focus: var(--color-accent);
     --weight-body: 350;
   }
